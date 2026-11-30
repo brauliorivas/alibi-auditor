@@ -44,7 +44,7 @@ From a checkout, use the Sprites CLI to create a private Sprite in your Fly orga
 ```sh
 sprite create --skip-console alibi-auditor
 sprite exec -s alibi-auditor -- git clone https://github.com/brauliorivas/alibi-auditor.git /home/sprite/alibi-auditor
-sprite exec -s alibi-auditor -- uv sync --directory /home/sprite/alibi-auditor --locked
+sprite exec -s alibi-auditor -- uv sync --directory /home/sprite/alibi-auditor --locked --python /usr/bin/python3
 sprite exec -s alibi-auditor -- codex login --device-auth
 sprite exec -s alibi-auditor -- codex login status
 sprite exec -s alibi-auditor -- sprite-env services create auditor \
