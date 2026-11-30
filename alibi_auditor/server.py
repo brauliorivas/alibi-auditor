@@ -119,9 +119,13 @@ class Handler(BaseHTTPRequestHandler):
                         report=report, reference=reference)
             case["receipt"] = archive.file_case(case)
             docket.save(owner, case)
+        except auditor.FreeCapacityError:
+            return self.reply(views.page('<section class="sheet"><h2>Free model limit reached.</h2>'
+                                         '<p>OpenRouter is limiting free requests. Try again after the quota resets.</p>'
+                                         '<a href="/">Return to intake ↗</a></section>'), owner, 429)
         except auditor.AuditError:
             return self.reply(views.page('<section class="sheet"><h2>The clerk is offline.</h2>'
-                                         '<p>The ChatGPT session could not complete this filing.</p>'
+                                         '<p>OpenRouter could not complete this filing with a free model. Please try again shortly.</p>'
                                          '<a href="/">Return to intake ↗</a></section>'), owner, 503)
         finally:
             workers.release()

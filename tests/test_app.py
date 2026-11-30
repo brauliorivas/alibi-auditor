@@ -4,7 +4,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from alibi_auditor import archive, auditor, config, docket, server, views
 
@@ -32,6 +32,25 @@ class DocketTests(unittest.TestCase):
         raw = json.dumps(dict(match="unknown", observation="A goose.", verdict="Filed."))
         with self.assertRaises(auditor.AuditError):
             auditor.parse_report(raw, [docket.SAMPLE])
+
+    def test_both_transports_request_only_free_inference(self):
+        reply = json.dumps({"match": None, "observation": "Novel.", "verdict": "Filed."})
+        body = json.dumps({"choices": [{"message": {"content": reply}}]}).encode()
+        for gateway in ("", "test-connection"):
+            with self.subTest(gateway=gateway), tempfile.TemporaryDirectory() as folder:
+                env = {"OPENROUTER_API_KEY": "example", "OPENROUTER_CONNECTION_ID": gateway}
+                with patch.dict("os.environ", env), patch.object(auditor, "ROOT", Path(folder)), \
+                     patch("urllib.request.urlopen") as send:
+                    response = MagicMock()
+                    response.read.return_value = body
+                    send.return_value.__enter__.return_value = response
+                    self.assertEqual(auditor.review("A goose.", [])["verdict"], "Filed.")
+                    request = send.call_args.args[0]
+                    payload = json.loads(request.data)
+                    self.assertEqual(payload["model"], "openrouter/free")
+                    self.assertEqual(payload["provider"]["max_price"], {"prompt": 0, "completion": 0})
+                    self.assertEqual(request.get_header("Authorization"), None if gateway else "Bearer example")
+                    self.assertIn("api.sprites.dev" if gateway else "openrouter.ai", request.full_url)
 
     def test_box_failure_is_reported(self):
         with patch.dict("os.environ", BOX_CONNECTION_ID="sample"), patch.object(archive, "upload", side_effect=OSError):
