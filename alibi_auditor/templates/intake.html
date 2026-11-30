@@ -1,0 +1,17 @@
+<section class="sheet">
+  <div class="eyebrow">INTAKE FORM &nbsp; / &nbsp; 01</div>
+  <h2>State your excuse.</h2>
+  <form method="post" action="/audit" onsubmit="const b=this.querySelector('.submit'); b.textContent='Examining the record…'; b.disabled=true">
+    <label for="excuse">Your statement</label>
+    <textarea id="excuse" name="excuse" required maxlength="600" placeholder="My cat knocked the Wi-Fi cable loose…"></textarea>
+    <div class="samples">
+      <button type="button" onclick="document.querySelector('textarea').value='My cat pulled the Wi-Fi cable out just before our call.'">Try the cat excuse ↗</button>
+    </div>
+    <button class="submit">Audit my alibi &nbsp; →</button>
+    <small>Fictional excuses only. Statements go to ChatGPT and, when connected, the owner’s Box archive.</small>
+  </form>
+</section>
+<aside>
+  <div class="eyebrow">THE CASE FILES</div><h2>On record</h2>
+  $entries
+</aside>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee9db">
+<title>Alibi Auditor · Office of Excuses</title>
+<style>
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:#f2eee1;
+  color:#262723;
+  font:16px/1.5 system-ui,sans-serif;
+}
+header,footer {
+  background:#252822;
+  color:#f2eee1;
+  padding:14px max(5vw,calc((100vw - 1100px)/2));
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+header b {
+  font:600 15px Georgia;
+  letter-spacing:.06em;
+}
+header span,.eyebrow,small,label,h3,footer {
+  font:600 11px/1.6 monospace;
+  letter-spacing:.09em;
+}
+header i {
+  color:#efb66c;
+  margin-right:11px;
+}
+main {
+  max-width:1150px;
+  margin:auto;
+  padding:36px 25px 48px;
+}
+.mast {
+  border-bottom:4px double #56574d;
+  margin-bottom:27px;
+  position:relative;
+}
+.mast h1 {
+  font:normal clamp(56px,7.4vw,100px)/1 Georgia,serif;
+  letter-spacing:-.068em;
+  margin:15px 0 10px;
+}
+.mast h1 em {
+  color:#953b29;
+  font-weight:normal;
+}
+.mast p {
+  color:#56574d;
+  margin:0 0 24px;
+  font:italic 20px Georgia;
+}
+.seal {
+  position:absolute;
+  right:12px;
+  top:12px;
+  width:102px;
+  height:102px;
+  border:4px double #9a4937;
+  border-radius:50%;
+  color:#943b2b;
+  display:grid;
+  align-content:center;
+  text-align:center;
+  transform:rotate(10deg);
+  font:bold 10px/1.4 monospace;
+  letter-spacing:.12em;
+}
+.seal strong {
+  font:38px/1 Georgia;
+}
+.layout {
+  display:grid;
+  grid-template-columns:1.55fr 1fr;
+  gap:26px;
+  align-items:start;
+}
+.sheet,aside {
+  position:relative;
+  border:1px solid #c7c1af;
+  background:#faf7ed;
+  padding:26px 30px;
+  box-shadow:2px 4px 0 #c7c1af55;
+}
+.sheet {
+  border-top:4px solid #913d2d;
+}
+aside {
+  background:#e6e1d0;
+  border-top:4px solid #777b65;
+}
+.eyebrow,h3 {
+  color:#824335;
+}
+.sheet h2,aside h2 {
+  font:normal 38px/1.1 Georgia;
+  letter-spacing:-.04em;
+  margin:14px 0 20px;
+}
+label {
+  display:block;
+  margin:16px 0 6px;
+  text-transform:uppercase;
+}
+textarea {
+  border:1px solid #aba799;
+  background:#fffdf7;
+  color:#272923;
+  width:100%;
+  padding:15px;
+  resize:vertical;
+  min-height:90px;
+  font:18px/1.45 Georgia;
+}
+button {
+  cursor:pointer;
+}
+.samples button {
+  font:12px monospace;
+  background:none;
+  border:0;
+  text-decoration:underline;
+  padding:9px 0;
+  color:#794030;
+}
+.submit {
+  display:block;
+  background:#293c32;
+  color:white;
+  border:0;
+  padding:13px 20px;
+  font:bold 15px system-ui;
+  margin:12px 0;
+}
+.submit:hover {
+  background:#435c4e;
+}
+small {
+  display:block;
+  color:#64675c;
+  font-weight:normal;
+  letter-spacing:.02em;
+}
+article {
+  border-top:1px solid #bab6a3;
+  padding:13px 0 0;
+}
+article p,blockquote,.verdict {
+  font:21px/1.35 Georgia;
+}
+article p {
+  margin:6px 0 15px;
+}
+h3 {
+  text-transform:uppercase;
+  border-top:1px solid #d8d2be;
+  padding-top:13px;
+  margin-bottom:5px;
+}
+.result {
+  grid-column:1/-1;
+  max-width:940px;
+  width:100%;
+}
+.result h2 {
+  font-size:44px;
+}
+.result p {
+  margin:5px 0 12px;
+}
+.result blockquote {
+  margin:5px 0;
+  border-left:3px solid #a44b33;
+  padding-left:12px;
+}
+.stamp {
+  border:3px double #a04430;
+  padding:5px 12px;
+  font:bold 13px monospace;
+  letter-spacing:.15em;
+  color:#9a402d;
+  transform:rotate(-6deg);
+  position:absolute;
+  right:36px;
+  top:30px;
+}
+a {
+  color:#893f2c;
+}
+footer a {
+  color:#ebe8d8;
+}
+footer {
+  font-weight:normal;
+  margin-top:auto;
+}
+body {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+main {
+  width:100%;
+}
+@media(max-width:650px) {
+  main {
+    padding:24px 16px;
+  }
+  .layout {
+    grid-template-columns:1fr;
+  }
+  .seal {
+    display:none;
+  }
+  .sheet,aside {
+    padding:20px;
+  }
+  .stamp {
+    position:static;
+    display:inline-block;
+    margin:0 0 12px;
+  }
+  .mast p {
+    font-size:17px;
+  }
+  header span {
+    display:none;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+<b>
+<i>◆</i> Office of Excuses</b>
+<span>PUBLIC INTAKE &nbsp; / &nbsp; RECORDS DIVISION</span>
+</header>
+<main>
+<div class="mast">
+<div class="eyebrow">DEPARTMENT OF PERSONAL ACCOUNTABILITY</div>
+<h1>Alibi <em>Auditor.</em>
+</h1>
+<p>A filing desk for suspiciously familiar excuses.</p>
+<div class="seal" aria-hidden="true">OFFICE OF<strong>AA</strong>EXCUSES</div>
+</div>
+<div class="layout">
+<!--CONTENT-->
+</div>
+</main>
+<footer>
+<span>ALIBI AUDITOR &nbsp; / &nbsp; A SATIRICAL PERSONAL AGENT</span>
+<span>
+<a href="/demo.mp4">Watch demo ↗</a> &nbsp; <a href="/source.zip">Source code ↓</a>
+</span>
+</footer>
+</body>
+</html>

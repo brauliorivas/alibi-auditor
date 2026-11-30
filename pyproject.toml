@@ -1,0 +1,10 @@
+[project]
+name = "alibi-auditor"
+version = "0.2.0"
+description = "A satirical personal agent that files and compares excuses."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false

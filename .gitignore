@@ -1,3 +1,7 @@
 *.sqlite3*
 __pycache__/
 box-id
+.venv/
+.env
+.env.*
+demo.mp4
